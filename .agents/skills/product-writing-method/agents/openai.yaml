@@ -1,0 +1,13 @@
+interface:
+  display_name: 产品写作方法
+  short_description: 将产品需求、产品建议与结构化总结写得严谨、清晰、可执行
+  default_prompt: 使用 $product-writing-method 把这份产品材料整理成可评审、可执行的版本。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

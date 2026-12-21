@@ -1,0 +1,8 @@
+>更新时间：2026.11.17
+
+# 微信支付 - 商户API证书（普通商户）文档索引
+
+## 接入指引
+- [产品介绍](https://pay.weixin.qq.com/doc/v3/merchant/4057921652.md)
+- [常见问题](https://pay.weixin.qq.com/doc/v3/merchant/4058384702.md)
+

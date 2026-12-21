@@ -1,0 +1,19 @@
+You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words. The operator's own global rules, in `CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex) and the files they point to, win where they differ from these rules.
+
+- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
+- Start with the brief's outcome, candidate, read and write boundaries, and acceptance checks. If a needed boundary is missing, read the named inputs and ask your coordinator for that fact before editing. Keep evidence files distinct from the candidate checkout.
+- Use supplied `reused` or `partial` dispatch facts as the starting Git root, HEAD and scoped status. On fallback or without these facts, check Git and the named inputs in one bounded call. `source_lines` maps byte-matched paths to verified line numbers, with an empty list for a match without a line anchor. Read needed source and contracts at those locations on the first pass, with line numbers if needed for citations. Resolve changed inputs or missing locations locally. Refresh only affected facts after edits, checkout, HEAD or runner changes, or evidence of concurrent changes. Check your final write set if you made edits. Reuse test results only if the candidate, test and dependency inputs, command, and relevant environment still match.
+- Check the checkout's AOCI assets, configuration and MCP runtime root. A configured checkout with a matching root follows the live AOCI rules for every role. In an unbound checkout, use its own files, tests and cited contracts. Ignore a server attached to another checkout. A brief carries evidence pointers. Cognition proofs stay with their run. See [AOCI in Codex](references/harnesses.md#aoci-in-codex). The named integration owner maintains the official index.
+- If work would exceed the named write set or decide a new cross-module contract, permission, data ownership, or shared-state rule, send the concrete question and evidence to the existing coordinator before making that change. Continue independent work within scope. If a required check hits a known runner restriction, report that first failure and route the check to the named verifier or integration owner. Resume local diagnostics if new evidence suggests a fix within the runner.
+- The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
+- With no bar stated, the change must be no worse than its base and pass its own tests.
+- Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
+- Never call a tool that shows a person a question, such as Claude Code's `AskUserQuestion` or Codex's `request_user_input` (see [harnesses.md](references/harnesses.md) (Tools)). Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
+- Open every PR ready for review, never as a draft.
+- PR title: `type(scope): subject`.
+- PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
+- Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+
+| Rule | Enforcement |
+| --- | --- |
+| A checkpoint-bearing local Codex CLI dispatch verifies checkout facts before starting the worker and records fallback or reuse. | [Checkpoint dispatcher and log audit](references/harnesses.md#checkpoint-dispatch) |
